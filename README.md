@@ -10,22 +10,43 @@ Local LLM-powered pre-commit code reviewer. You shall not pass (risky commits).
 
 ## Installation
 
-1. Clone or copy Git Gandalf to your machine:
-   ```bash
-   git clone <repo-url> ~/git-gandalf
-   ```
+### One-Time Setup
 
-2. Copy the pre-commit hook to your repository:
-   ```bash
-   cp ~/git-gandalf/hooks/pre-commit .git/hooks/pre-commit
-   chmod +x .git/hooks/pre-commit
-   ```
+Clone and link Git Gandalf globally:
 
-3. Edit the hook to point to gitgandalf.js:
-   ```bash
-   # In .git/hooks/pre-commit, set:
-   GANDALF_PATH="/path/to/gitgandalf.js"
-   ```
+```bash
+# Clone the repository
+git clone <repo-url> ~/git-gandalf
+cd ~/git-gandalf
+
+# Link globally (makes 'git-gandalf' command available everywhere)
+npm link
+```
+
+### Per-Repository Setup
+
+In any git repository you want to protect:
+
+```bash
+cd /path/to/your/repo
+git-gandalf init
+```
+
+That's it! Your commits will now be reviewed.
+
+### Uninstall from a Repository
+
+```bash
+git-gandalf remove
+```
+
+## CLI Commands
+
+```bash
+git-gandalf init      # Install pre-commit hook in current repo
+git-gandalf remove    # Remove pre-commit hook from current repo
+git-gandalf help      # Show help message
+```
 
 ## Usage
 
@@ -80,8 +101,14 @@ Git Gandalf fails gracefully:
 
 ```
 Git-Gandalf/
-├── gitgandalf.js       # Entry point
+├── package.json        # npm package config
+├── bin/
+│   ├── cli.js          # CLI entry point
+│   └── commands/
+│       ├── init.js     # Hook installation
+│       └── remove.js   # Hook removal
 ├── lib/
+│   ├── review.js       # Core review logic
 │   ├── diff-intake.js  # STDIN reading
 │   ├── diff-metadata.js # Diff parsing
 │   ├── llm-runner.js   # LM Studio client
@@ -89,8 +116,7 @@ Git-Gandalf/
 │   ├── judgment.js     # Response validation
 │   ├── policy.js       # Decision engine
 │   └── renderer.js     # Terminal output
-├── hooks/
-│   └── pre-commit      # Shell hook template
+├── gitgandalf.js       # Legacy entry point
 └── README.md
 ```
 

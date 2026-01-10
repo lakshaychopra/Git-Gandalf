@@ -1,0 +1,21 @@
+{
+  "name": "git-gandalf",
+  "version": "1.0.0",
+  "description": "Local LLM-powered pre-commit code reviewer",
+  "main": "gitgandalf.js",
+  "bin": {
+    "git-gandalf": "./bin/cli.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "git",
+    "pre-commit",
+    "code-review",
+    "llm",
+    "local"
+  ],
+  "author": "",
+  "license": "MIT"
+}
