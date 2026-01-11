@@ -6,6 +6,8 @@
  * Commands:
  *   init    - Install pre-commit hook in current repository
  *   remove  - Remove pre-commit hook from current repository
+ *   config  - Interactive configuration wizard
+ *   doctor  - Check configuration and provider health
  *   review  - Run code review (called by hook, reads diff from STDIN)
  *   help    - Show this help message
  */
@@ -30,6 +32,8 @@ ${COLORS.bold}USAGE${COLORS.reset}
 ${COLORS.bold}COMMANDS${COLORS.reset}
   ${COLORS.green}init${COLORS.reset}      Install pre-commit hook in current repository
   ${COLORS.green}remove${COLORS.reset}    Remove pre-commit hook from current repository
+  ${COLORS.green}config${COLORS.reset}    Interactive configuration wizard
+  ${COLORS.green}doctor${COLORS.reset}    Check configuration and provider health
   ${COLORS.green}review${COLORS.reset}    Run code review (used internally by hook)
   ${COLORS.green}help${COLORS.reset}      Show this help message
 
@@ -43,7 +47,7 @@ ${COLORS.bold}EXAMPLES${COLORS.reset}
 
 ${COLORS.bold}PREREQUISITES${COLORS.reset}
   - Node.js 18+
-  - LM Studio running with a loaded model (localhost:1234)
+  - LLM provider configured (run ${COLORS.cyan}git-gandalf doctor${COLORS.reset} to check)
 `);
 }
 
@@ -56,6 +60,14 @@ switch (command) {
 
   case 'remove':
     require('./commands/remove')();
+    break;
+
+  case 'config':
+    require('./commands/config')();
+    break;
+
+  case 'doctor':
+    require('./commands/doctor')();
     break;
 
   case 'review':

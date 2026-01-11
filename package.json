@@ -17,5 +17,8 @@
     "local"
   ],
   "author": "",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "inquirer": "^9.2.0"
+  }
 }
