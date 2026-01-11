@@ -43,9 +43,11 @@ The config wizard will:
 
 | Provider | Models | API Key |
 |----------|--------|---------|
-| **Claude** | Claude Sonnet 4, Opus 4 | ANTHROPIC_API_KEY |
-| **OpenAI** | GPT-4o, o1, o3-mini | OPENAI_API_KEY |
-| **Gemini** | Gemini 2.0 Flash, 1.5 Pro | GEMINI_API_KEY |
+| **Claude** | Fetched from API | ANTHROPIC_API_KEY |
+| **OpenAI** | Fetched from API | OPENAI_API_KEY |
+| **Gemini** | Fetched from API | GEMINI_API_KEY |
+
+Models are automatically fetched from each provider's API during configuration.
 
 ## CLI Commands
 
